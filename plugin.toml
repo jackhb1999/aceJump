@@ -1,0 +1,119 @@
+id = "jack.acejump"
+name = "AceJump"
+version = "0.1.0"
+description = "Jump to any symbol in the editor with a few keystrokes: search, tagged matches, then jump. Includes line, word, target, directional and declaration modes."
+authors = ["jackH"]
+license = "MIT"
+change-notes = "0.1.0 — first release: search, target, line, word, forward/backward and declaration modes, with a settings page."
+categories = ["tools"]
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+activation = ["on-command:*"]
+
+[capabilities]
+required = ["editor.read", "project.read"]
+
+[capabilities.reasons]
+"editor.read" = "Reads the focused document and caret position so matches can be found and jumped to."
+"project.read" = "Draws the AceJump tag labels as editor decorations on the open document."
+
+[contributes.settings]
+title = "AceJump"
+schema = "settings.schema.json"
+
+[[contributes.commands]]
+id = "jump"
+title = "AceJump: Jump to Symbol"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "target"
+title = "AceJump: Jump and Select Word"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "line"
+title = "AceJump: Line Mode"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "word"
+title = "AceJump: Word Mode"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "backward"
+title = "AceJump: Search Backward"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "forward"
+title = "AceJump: Search Forward"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "declaration"
+title = "AceJump: Go to Declaration"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "clear"
+title = "AceJump: Clear Tags"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "settings"
+title = "AceJump: Open Settings"
+category = "AceJump"
+
+[[contributes.keymaps]]
+command = "jump"
+key = "Ctrl+Semicolon"
+mac = "Meta+Semicolon"
+
+[[contributes.keymaps]]
+command = "target"
+key = "Ctrl+Alt+Semicolon"
+mac = "Meta+Alt+Semicolon"
+
+[[contributes.keymaps]]
+command = "line"
+key = "Ctrl+Shift+Semicolon"
+mac = "Meta+Shift+Semicolon"
+
+[[contributes.keymaps]]
+command = "word"
+key = "Ctrl+Alt+W"
+mac = "Meta+Alt+W"
+
+[[contributes.keymaps]]
+command = "backward"
+key = "Ctrl+Alt+B"
+mac = "Meta+Alt+B"
+
+[[contributes.keymaps]]
+command = "forward"
+key = "Ctrl+Alt+F"
+mac = "Meta+Alt+F"
+
+[[contributes.keymaps]]
+command = "declaration"
+key = "Ctrl+Alt+G"
+mac = "Meta+Alt+G"
+
+[[contributes.keymaps]]
+command = "clear"
+key = "Escape"
+when = "plugin.jack.acejump.active"
+
+[[contributes.menus]]
+menu = "tools"
+command = "jump"

@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "windowLines": {
+      "type": "integer",
+      "title": "Lines around caret to search (1-500)",
+      "default": 80
+    },
+    "tagAlphabet": {
+      "type": "string",
+      "title": "Characters used for tags (unique lowercase letters)",
+      "default": "jkldfsa"
+    },
+    "maxTags": {
+      "type": "integer",
+      "title": "Maximum number of tags",
+      "default": 49
+    },
+    "smartCase": {
+      "type": "boolean",
+      "title": "Smart case search (uppercase query is case-sensitive)",
+      "default": true
+    }
+  }
+}
