@@ -1,21 +1,38 @@
-id = "jack.acejump"
+id = "jackhb1999.acejump"
 name = "AceJump"
 version = "0.1.0"
-description = "Jump to any symbol in the editor with a few keystrokes: search, tagged matches, then jump. Includes line, word, target, directional and declaration modes."
+description = """
+
+在编辑器中快速跳转到任意位置：输入搜索、实时标注匹配项，然后跳转；包含行、单词、目标、方向、EasyMotion 和声明模式。
+
+Jump to any position in the editor: search, tag matches live, then jump; includes line, word, target, directional, EasyMotion and declaration modes.
+
+"""
+description-file = "DESCRIPTION.md"
+homepage = "https://github.com/jackhb1999/aceJump"
 authors = ["jackH"]
-license = "MIT"
-change-notes = "0.1.0 — first release: search, target, line, word, forward/backward and declaration modes, with a settings page."
+license = "GPL-3.0-only"
+change-notes = """
+
+0.1.0 — 首个版本：搜索、目标、行、单词、向前/向后、EasyMotion 与声明模式，并带有设置页。
+
+First release: search, target, line, word, forward/backward, EasyMotion and declaration modes, with a settings page.
+
+"""
 categories = ["tools"]
-engines.openidea = "^1.19"
+icon = "icon.svg"
+icon-dark = "icon-dark.svg"
+engines.openidea = "^1.26"
 wasm = "dist/plugin.wasm"
-activation = ["on-command:*"]
+activation = ["on-command:*", "on-event:input-mode-changed"]
 
 [capabilities]
-required = ["editor.read", "project.read"]
+required = ["editor.read", "project.read", "events.input"]
 
 [capabilities.reasons]
-"editor.read" = "Reads the focused document and caret position so matches can be found and jumped to."
+"editor.read" = "Reads the focused document, selections and visible lines so matches and EasyMotion targets can be found."
 "project.read" = "Draws the AceJump tag labels as editor decorations on the open document."
+"events.input" = "Tracks the editor's Vim mode (normal, insert, visual) so EasyMotion can extend a visual selection like a motion."
 
 [contributes.settings]
 title = "AceJump"
@@ -24,6 +41,12 @@ schema = "settings.schema.json"
 [[contributes.commands]]
 id = "jump"
 title = "AceJump: Jump to Symbol"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "quickjump"
+title = "AceJump: Quick Jump"
 category = "AceJump"
 when = "editorFocus"
 
@@ -64,6 +87,12 @@ category = "AceJump"
 when = "editorFocus"
 
 [[contributes.commands]]
+id = "easymotion"
+title = "AceJump: EasyMotion"
+category = "AceJump"
+when = "editorFocus"
+
+[[contributes.commands]]
 id = "clear"
 title = "AceJump: Clear Tags"
 category = "AceJump"
@@ -78,6 +107,11 @@ category = "AceJump"
 command = "jump"
 key = "Ctrl+Semicolon"
 mac = "Meta+Semicolon"
+
+[[contributes.keymaps]]
+command = "quickjump"
+key = "Ctrl+Alt+J"
+mac = "Meta+Alt+J"
 
 [[contributes.keymaps]]
 command = "target"
@@ -110,9 +144,14 @@ key = "Ctrl+Alt+G"
 mac = "Meta+Alt+G"
 
 [[contributes.keymaps]]
+command = "easymotion"
+key = "Ctrl+Alt+M"
+mac = "Meta+Alt+M"
+
+[[contributes.keymaps]]
 command = "clear"
 key = "Escape"
-when = "plugin.jack.acejump.active"
+when = "plugin.jackhb1999.acejump.active"
 
 [[contributes.menus]]
 menu = "tools"

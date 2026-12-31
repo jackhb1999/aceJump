@@ -16,6 +16,7 @@ mod input;
 mod search;
 mod session;
 mod view;
+mod vim;
 
 pub use action::AceJump;
 

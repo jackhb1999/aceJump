@@ -97,7 +97,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "openidea-plugin"
 version = "0.1.0"
-source = "git+https://github.com/l0ng-ai/openidea?tag=v0.1.56#745099feaae47dc8a9d00b15ff046d80871ff1de"
+source = "git+https://github.com/l0ng-ai/openidea?tag=v0.1.63#7e204e15aed6c2305d36e565c8133a2b03639484"
 dependencies = [
  "serde",
  "serde_json",
@@ -109,6 +109,8 @@ name = "openidea-plugin-jack-acejump"
 version = "0.1.0"
 dependencies = [
  "openidea-plugin",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

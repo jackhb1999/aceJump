@@ -2,23 +2,114 @@
   "properties": {
     "windowLines": {
       "type": "integer",
-      "title": "Lines around caret to search (1-500)",
-      "default": 80
+      "title": "Lines around caret to search",
+      "description": "How many lines above and below the caret AceJump searches and tags. 80 covers roughly a screen and a half; lower it in very large files, raise it when targets are usually farther away. Only used when the search scope is \"Near the caret\".",
+      "default": 80,
+      "minimum": 1,
+      "maximum": 500,
+      "presentation": "slider",
+      "step": 1,
+      "group": "Search"
+    },
+    "searchScope": {
+      "type": "string",
+      "title": "Search scope",
+      "description": "\"Near the caret\" keeps tags inside the lines around the caret. \"Whole document\" searches the entire file, so a match far from the caret can still be tagged and reached.",
+      "enum": ["window", "document"],
+      "default": "window",
+      "presentation": "segmented",
+      "group": "Search",
+      "enumOptions": [
+        {
+          "value": "window",
+          "label": "Near the caret",
+          "description": "Tag matches within the lines around the caret"
+        },
+        {
+          "value": "document",
+          "label": "Whole document",
+          "description": "Search the whole file, including matches far from the caret"
+        }
+      ]
+    },
+    "jumpStyle": {
+      "type": "string",
+      "title": "Jump behavior (Ctrl+;)",
+      "description": "How the Jump command behaves. Smart jumps immediately when there is exactly one other match and otherwise opens the search list. Direct always jumps to the nearest other match without a list. List always opens the search list. Target, Line, Word, directional and declaration modes always use the list.",
+      "enum": ["smart", "direct", "list"],
+      "default": "smart",
+      "presentation": "segmented",
+      "group": "Search",
+      "enumOptions": [
+        {
+          "value": "smart",
+          "label": "Smart",
+          "description": "Jump directly when there is exactly one other match, otherwise open the list"
+        },
+        {
+          "value": "direct",
+          "label": "Direct",
+          "description": "Always jump to the nearest other match, never open the list"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "description": "Always open the search list"
+        }
+      ]
+    },
+    "smartCase": {
+      "type": "boolean",
+      "title": "Smart case",
+      "description": "A query typed in lowercase (foo) matches regardless of case; a query with any uppercase letter (Foo) matches exactly. Turn off to always ignore case.",
+      "default": true,
+      "group": "Search"
     },
     "tagAlphabet": {
       "type": "string",
-      "title": "Characters used for tags (unique lowercase letters)",
-      "default": "jkldfsa"
+      "title": "Characters used for tags",
+      "description": "Lowercase letters used to build tags, in the order written here. One letter per match while there are few enough, two letters (for example jk) once there are more. Duplicates and characters that are not a-z are ignored; fewer than two letters falls back to jkldfsa. Keep the letters on the home row, easy to reach.",
+      "default": "jkldfsa",
+      "group": "Tags"
     },
     "maxTags": {
       "type": "integer",
       "title": "Maximum number of tags",
-      "default": 49
+      "description": "The most matches to tag, closest to the caret first. Two-letter tags can cover at most alphabet length squared targets (49 with the default letters), so larger values are capped. Lower it when large tag lists feel noisy.",
+      "default": 49,
+      "minimum": 1,
+      "maximum": 200,
+      "presentation": "slider",
+      "step": 1,
+      "group": "Tags"
     },
-    "smartCase": {
+    "easyMotion": {
       "type": "boolean",
-      "title": "Smart case search (uppercase query is case-sensitive)",
-      "default": true
+      "title": "EasyMotion mode",
+      "description": "Enable the EasyMotion command, which labels the visible editor. Off by default. While off, the regular search modes (Jump, Target, Line, Word, Back/Forward and Declaration) keep working, including in Vim. When on, EasyMotion follows the Vim mode.",
+      "default": false,
+      "group": "EasyMotion"
+    },
+    "easyMotionTargets": {
+      "type": "string",
+      "title": "EasyMotion labels",
+      "description": "EasyMotion labels every word start, or the start of every line, in the visible editor. Type in the list to filter the labels. In Vim's visual mode the chosen target extends the selection, like a motion; in other modes it places the caret. Outside Vim a non-empty selection is treated as visual mode.",
+      "enum": ["words", "lines"],
+      "default": "words",
+      "presentation": "segmented",
+      "group": "EasyMotion",
+      "enumOptions": [
+        {
+          "value": "words",
+          "label": "Words",
+          "description": "Label the first character of every word in view"
+        },
+        {
+          "value": "lines",
+          "label": "Lines",
+          "description": "Label the first non-blank character of every visible line"
+        }
+      ]
     }
   }
 }

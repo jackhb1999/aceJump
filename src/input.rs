@@ -1,6 +1,7 @@
-//! Jump modes and the prompts that collect the user's input.
-
-use openidea_plugin::{Error, host};
+//! Jump modes and how commands map to them.
+//!
+//! A mode decides whether its session needs a search query; the native search
+//! picker collects the text.
 
 /// The AceJump action the user invoked.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -12,6 +13,7 @@ pub(crate) enum Mode {
     Backward,
     Forward,
     Declaration,
+    EasyMotion,
 }
 
 impl Mode {
@@ -25,6 +27,7 @@ impl Mode {
             "backward" => Self::Backward,
             "forward" => Self::Forward,
             "declaration" => Self::Declaration,
+            "easymotion" => Self::EasyMotion,
             _ => return None,
         })
     }
@@ -43,20 +46,6 @@ impl Mode {
     }
 }
 
-/// Reads the search string for editor modes; empty for modes without a query.
-pub(crate) fn read_query(mode: Mode) -> Result<Option<String>, Error> {
-    if mode.needs_query() {
-        host::input("AceJump: search for…", None)
-    } else {
-        Ok(Some(String::new()))
-    }
-}
-
-/// Reads the symbol name for declaration mode.
-pub(crate) fn read_symbol() -> Result<Option<String>, Error> {
-    host::input("AceJump: go to declaration of…", None)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -65,13 +54,15 @@ mod tests {
     fn command_ids_map_to_modes() {
         assert_eq!(Mode::from_id("target"), Some(Mode::Target));
         assert_eq!(Mode::from_id("line"), Some(Mode::Line));
+        assert_eq!(Mode::from_id("easymotion"), Some(Mode::EasyMotion));
         assert_eq!(Mode::from_id("unknown"), None);
     }
 
     #[test]
-    fn modes_without_a_query_do_not_prompt() {
+    fn modes_without_a_query_do_not_need_one() {
         assert!(!Mode::Line.needs_query());
         assert!(!Mode::Word.needs_query());
+        assert!(!Mode::EasyMotion.needs_query());
         assert!(Mode::Jump.needs_query());
         assert!(Mode::Declaration.needs_query());
     }

@@ -54,6 +54,30 @@ pub(crate) fn caret_window(text: &str, caret: usize, window_lines: usize) -> Win
     }
 }
 
+/// The window covering `first_line..=last_line` of the document, clamped to it.
+pub(crate) fn window_from_lines(text: &str, first_line: usize, last_line: usize) -> Window {
+    let spans = line_spans(text);
+    let last_index = spans.len() - 1;
+    let first = first_line.min(last_index);
+    let end = last_line.max(first).min(last_index) + 1;
+    Window {
+        first_line: first,
+        last_line: end,
+        from: spans[first].start,
+        to: spans[end - 1].end,
+    }
+}
+
+/// The whole document as a window, for document-wide searches.
+pub(crate) fn document_window(text: &str) -> Window {
+    Window {
+        first_line: 0,
+        last_line: usize::MAX,
+        from: 0,
+        to: text.len(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -81,6 +105,43 @@ mod tests {
                 last_line: 2,
                 from: 0,
                 to: 7,
+            }
+        );
+    }
+
+    #[test]
+    fn document_window_covers_the_whole_text() {
+        let text = "one\ntwo\n";
+        assert_eq!(
+            document_window(text),
+            Window {
+                first_line: 0,
+                last_line: usize::MAX,
+                from: 0,
+                to: text.len(),
+            }
+        );
+    }
+
+    #[test]
+    fn visible_line_window_is_clamped_to_the_document() {
+        let text = "a\nb\nc\n";
+        assert_eq!(
+            window_from_lines(text, 1, 1),
+            Window {
+                first_line: 1,
+                last_line: 2,
+                from: 2,
+                to: 3,
+            }
+        );
+        assert_eq!(
+            window_from_lines(text, 100, 200),
+            Window {
+                first_line: 3,
+                last_line: 4,
+                from: 6,
+                to: 6,
             }
         );
     }
